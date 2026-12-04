@@ -60,8 +60,8 @@
                 case "theloai":
                     include("theloai.php");
                     break;
-                case "themmoitaikhoan":
-                    include("themmoitaikhoan.php");
+                case "capnhattaikhoan":
+                    include("capnhattaikhoan.php");
                     break;
                 case "xoataikhoan":
                     include("xoataikhoan.php");

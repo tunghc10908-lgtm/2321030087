@@ -1,4 +1,9 @@
 <?php
+    $id = $_GET['id'];
+    $sqlTaiKhoan = "select * from nguoi_dung where id = $id";
+    echo $sqlTaiKhoan;
+    $ketQua = mysqli_query($conn, $sqlTaiKhoan);
+    $taiKhoan = mysqli_fetch_assoc($ketQua);
     if(isset($_POST['tenDangNhap']) && 
         isset($_POST['matKhau']) &&
         isset($_POST['email']) &&
@@ -11,7 +16,9 @@
             !empty($matKhau) &&
             !empty($email) &&
             !empty($soDienThoai)){
-                $sql = "INSERT INTO `nguoi_dung`(`ten_dang_nhap`, `mat_khau`, `email`, `so_dien_thoai`) VALUES ('$tenDangNhap','$matKhau','$email','$soDienThoai')";
+                $sql = "UPDATE `nguoi_dung` 
+                SET `ten_dang_nhap`='$tenDangNhap',`mat_khau`='$matKhau',`email`='$email',`so_dien_thoai`='$soDienThoai' 
+                WHERE `id`='$id'";
 
                 if(mysqli_query($conn, $sql)){
                     header("location: index.php?trang=taikhoan");
@@ -33,26 +40,29 @@
     <title>Document</title>
 </head>
 <body>
-    <h1>Thêm mới tài khoản</h1>
-    <form action="index.php?trang=themmoitaikhoan" method="POST">
+    <?php
+        
+    ?>
+    <h1>Cập nhật tài khoản</h1>
+    <form action="index.php?trang=capnhattaikhoan&id=<?php echo $id ?>" method="POST">
         <div>
             <p>Tên đăng nhập</p>
-            <input name="tenDangNhap" type="text">
+            <input name="tenDangNhap" value="<?php echo $taiKhoan['ten_dang_nhap'] ?>" type="text">
         </div>
         <div>
             <p>Mật khẩu</p>
-            <input name="matKhau" type="password">
+            <input name="matKhau" value="<?php echo $taiKhoan['mat_khau'] ?>" type="password">
         </div>
         <div>
             <p>Email</p>
-            <input name="email" type="email">
+            <input name="email" value="<?php echo $taiKhoan['email'] ?>" type="email">
         </div>
         <div>
             <p>Số điện thoại</p>
-            <input name="soDienThoai" type="tel">
+            <input name="soDienThoai" value="<?php echo $taiKhoan['so_dien_thoai'] ?>" type="tel">
         </div>
         <div>
-           <button>Thêm</button>
+           <button>Cập nhật</button>
         </div>
     </form>
 </body>
